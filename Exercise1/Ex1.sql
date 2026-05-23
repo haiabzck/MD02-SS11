@@ -1,0 +1,28 @@
+CREATE DATABASE ss11;
+USE ss11;
+
+CREATE TABLE accounts (
+	id  INT PRIMARY KEY AUTO_INCREMENT,
+    customer_name  VARCHAR(50),
+    balance DECIMAL(10,2)
+); 
+
+INSERT INTO accounts (customer_name,balance)
+VALUE
+('NGUYỄN VĂN A',12000000),
+('NGUYỄN VĂN B',13000000), 
+('NGUYỄN VĂN C',14000000), 
+('NGUYỄN VĂN D',15000000), 
+('NGUYỄN VĂN E',16000000), 
+('NGUYỄN VĂN F',17000000), 
+('NGUYỄN THỊ A',18000000), 
+('NGUYỄN THỊ C',19000000), 
+('NGUYỄN THỊ B',10000000), 
+('NGUYỄN THỊ D',11000000);
+
+START TRANSACTION ;
+UPDATE accounts 
+SET balance = balance + 1000000
+WHERE id = 1;
+COMMIT;
+SELECT * FROM accounts WHERE id = 1 ;
